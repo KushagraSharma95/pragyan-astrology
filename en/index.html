@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pragyan, Vedic astrology</title>
+<meta name="description" content="Pragyan makes your kundli himself and explains it in plain words.">
+<!-- Draft: keeps the page out of search engines. Remove when it goes public. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kushagrasharma95.github.io/pragyan-astrology/en/">
+<link rel="alternate" hreflang="hi" href="https://kushagrasharma95.github.io/pragyan-astrology/"><link rel="alternate" hreflang="en" href="https://kushagrasharma95.github.io/pragyan-astrology/en/"><link rel="alternate" hreflang="x-default" href="https://kushagrasharma95.github.io/pragyan-astrology/">
+<meta property="og:title" content="Pragyan, Vedic astrology">
+<meta property="og:description" content="Pragyan makes your kundli himself and explains it in plain words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kushagrasharma95.github.io/pragyan-astrology/en/">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://kushagrasharma95.github.io/pragyan-astrology/preview-en.png">
+<meta name="theme-color" content="#7f0f22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3e6b5' stroke='%23b3122b' stroke-width='2.5' d='M2 2h28v28H2zM2 2l28 28M30 2 2 30M16 2l14 14-14 14L2 16z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jaini&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script src="../art.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="draft">First draft for Pragyan to review. <a href="#review">What to check</a></div>
+<header><a class="name" href="#home">Pragyan</a>
+<nav class="tabs" aria-label="Main menu"><a href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Home</a><a href="#dasha"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Dasha</a><a href="#today"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Today</a><a href="#about"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>About</a><a href="#ask"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Ask</a></nav>
+<nav class="lang" aria-label="Choose a language"><a href="../" lang="hi" hreflang="hi">हिंदी</a><a href="./" lang="en" hreflang="en" aria-current="page">English</a></nav></header>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<div class="scroll">
+<div class="roll" aria-hidden="true"><svg class="knob" viewBox="0 0 46 70"></svg><svg class="knob" viewBox="0 0 46 70"></svg><svg class="tassel" viewBox="0 0 54 196"></svg></div>
+<div class="sheet">
+<!-- One screen at a time: the address after # picks it, and #home shows when nothing else is picked, so it comes last. -->
+<main id="main">
+<section class="view" id="dasha">
+  <div class="tool">
+  <h1>Which dasha are you in now?</h1>
+  <p>A planet’s period in your life is called its dasha. Enter the date and time of a birth in India. Nothing is sent to anyone.</p>
+  <form id="try"><div class="pair near"><label>Date of birth<input id="bd" type="date" min="1946-01-01" required></label><label>Time of birth<input id="bt" type="time" required></label></div>
+    <button class="btn">Show my dasha</button><p class="err" id="tryerr" role="alert"></p></form>
+  <div id="answer" role="status"></div>
+  <template id="after"><p class="note">If the birth time is wrong by even one minute, these dates can move by one to six days.</p><p><a class="btn" href="#ask" data-topic="0">Ask Pragyan what this means</a></p>
+    <details class="more"><summary>See the full dasha chart</summary><div class="bars"></div></details></template>
+  </div>
+  <div class="faq">
+    <details><summary>How is this worked out?</summary><p>Your phone or computer does the calculation, using the Lahiri ayanamsa, the mean node for Rahu and Ketu, and a 365.25-day year for dasha. Tested against Swiss Ephemeris, the planets agree to within one arcminute and the pratyantar dates to within a day. Pragyan does his own calculation for your reading.</p></details>
+  </div>
+</section>
+
+<section class="view" id="today">
+  <div>
+    <h1>The sky right now</h1>
+    <p id="when"></p>
+    <dl class="facts"><div><dt>Tithi (lunar day)</dt><dd id="tithi"></dd></div><div><dt>Moon’s sign</dt><dd id="rashi"></dd></div><div><dt>Moon’s nakshatra (star)</dt><dd id="nak"></dd></div></dl>
+    <a class="btn" href="#ask" data-topic="1">Ask about choosing a day</a>
+  </div>
+  <div class="scene"></div>
+  <div class="end"><details class="more"><summary>Where each planet is now</summary>
+    <table><thead><tr><th scope="col">Planet</th><th scope="col">Sign</th><th scope="col">Nakshatra</th></tr></thead><tbody id="grahas"></tbody></table></details>
+    </div>
+</section>
+
+<section class="view" id="about">
+  <div class="album">
+    <h1>About Pragyan</h1>
+    <div class="photo"><svg id="frame" viewBox="0 -4 330 412" aria-hidden="true"></svg><p>Photo goes here</p></div>
+    <dl>
+      <div><dt>Reading charts since</dt><dd>2024</dd></div>
+      <div><dt>Languages</dt><dd>Hindi and English</dd></div>
+    </dl>
+    <p>Pragyan comes from a Brahmin family that has performed Vedic rituals for a long time. The family has studied the Vedas and Upanishads, and the Sanskrit texts on astrology and astronomy. He learned jyotish in that tradition.</p>
+  </div>
+  <div class="faq">
+    <details><summary>How does it work?</summary><ol class="steps"><li><strong>Send your birth details:</strong> Date, time and place. Take the time from hospital papers or an old kundli if you have one.</li><li><strong>Pragyan does the calculation:</strong> He makes your kundli and works out which dasha you are in.</li><li><strong>Then you talk:</strong> He explains it in plain words and gives you a next step. Later he checks how it went.</li></ol></details>
+    <details><summary>Which methods does he use?</summary><dl class="methods">    <div><dt>Vimshottari dasha</dt><dd>Which planet’s period you are in. He reads down to the third level, called pratyantar.</dd></div>
+    <div><dt>Gochara</dt><dd>Where the planets are today, read against the chart you were born with.</dd></div>
+    <div><dt>Jaimini paddhati</dt><dd>A separate classical system with its own rules. Its dashas go by signs, not by nakshatras.</dd></div>
+    <div><dt>Tithi, muhurta and navatara</dt><dd>He picks a suitable tithi and time, then counts from your birth nakshatra to see how that day suits you.</dd></div>
+    <div><dt>Sarvatobhadra chakra</dt><dd>A grid built on the nakshatras, which he uses for timing.</dd></div>
+    <div><dt>Hasta rekha</dt><dd>He may look at your palm too, but the chart comes first.</dd></div>
+    <div><dt>Paath and stotra (recitation)</dt><dd>Such as Devi Kavach, Hanuman Chalisa, Vishnu Sahasranama, Shivashtakam or Ardhanarishwar Stotra.</dd></div>
+    <div><dt>Ratna (gemstones)</dt><dd>Yellow sapphire (pukhraj), ruby (manik) or red coral (moonga), and which day to start wearing it.</dd></div>
+  </dl></details>
+    <details><summary>What can jyotish not tell you?</summary><ul class="limits"><li>If the chart does not answer your question, he says so.</li><li>A hard period has a start and an end. He tells you both, and does not frighten you with it.</li><li>Sometimes the whole advice is to wait a few days.</li><li>A gemstone or a recitation does not replace treatment.</li></ul></details>
+    <details><summary>What if I don’t know my exact birth time?</summary><p>Check hospital papers or an old kundli first, since a few minutes can matter. If you know it roughly, enter that time and say so in your question. If you do not know it at all, tick the box on the form. Without a time he cannot work out your lagna (the sign rising when you were born), and the dasha dates can be out by years, so the reading will be more general.</p></details>
+    <details><summary>Why is my sign in jyotish different from my Western sign?</summary><p>Western astrology fixes the signs by the seasons. Jyotish fixes them by the stars. Today the two are about 24 degrees apart, so your Sun sign often moves back by one. Jyotish also looks first at your lagna and your Moon sign.</p></details>
+  </div>
+  <a class="btn" href="#ask">Ask Pragyan</a>
+</section>
+
+<section class="view" id="ask">
+  <h1>Ask Pragyan</h1>
+  <ol class="path"><li>Birth details</li><li>Your question</li><li>His reply</li></ol>
+  <form id="form">
+    <fieldset id="s1" tabindex="-1"><legend>Birth details</legend>
+      <label>What is it about?<select id="topic"><option data-about="Your birth chart, and when your dasha changes.">Your chart and dasha</option><option data-about="Which day to begin something, and when to wait.">Choosing a day</option><option data-about="A recitation. A gemstone only if the chart needs it.">Remedies and gemstones</option><option>Something else</option></select></label>
+      <p id="about-topic"></p>
+      <div class="pair near"><label>Date of birth<input id="dob" type="date" min="1900-01-01" autocomplete="bday" required></label><label>Time of birth<input id="tob" type="time" required></label></div>
+      <label class="tick"><input id="notime" type="checkbox"><span>I don’t know my birth time</span></label>
+      <label>Place of birth<input id="place" placeholder="Town or village, district, state" maxlength="120" pattern=".*\S.*" required></label>
+      <button class="btn">Next</button>
+    </fieldset>
+    <fieldset id="s2" tabindex="-1" hidden disabled><legend>Your question</legend>
+      <label>Your name<input id="name" autocomplete="name" maxlength="120" pattern=".*\S.*" required></label>
+      <label><span>What would you like to ask? <small>(optional)</small></span><textarea id="question" rows="2" maxlength="3000"></textarea></label>
+      <div class="pair"><label><span>Phone or WhatsApp <small>(or give an email)</small></span><input id="phone" type="tel" autocomplete="tel" maxlength="40" pattern="(?:\D*\d){8,}\D*" required></label><label><span>Email <small>(or give a phone number)</small></span><input id="email" type="email" autocomplete="email" maxlength="200" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required></label></div>
+      <label class="trap" aria-hidden="true">Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label>
+      <p class="note" id="privacy">Your details stay on this page until you send the message yourself.</p>
+      <div class="row"><button class="btn" id="send">Write my message</button><button class="back" type="button">Back</button></div>
+    </fieldset>
+    <p id="status" role="status" tabindex="-1"></p>
+    <div id="s3" hidden>
+      <p id="msg"></p>
+      <div class="row"><button class="btn" type="button" id="copy">Copy message</button><a class="btn" id="wa" hidden>Send on WhatsApp</a><button class="back" type="button">Back</button></div>
+      <p id="nowa">Once Pragyan’s number is added, a button here will open WhatsApp with this message ready to send.</p>
+    </div>
+  </form>
+</section>
+
+<section class="view" id="review">
+  <h1>Pragyan, please check these eight things</h1>
+  <p>Reply to whoever sent you this link. This draft is already online, so anyone with the link can open it, though the page asks search engines not to list it. This list and the strip at the top come off once you say yes.</p>
+  <ol>
+    <li><strong>Do you want this?</strong> A public page is different from reading for people you know. If you would rather not, say so and it comes down.</li>
+    <li><strong>Your background.</strong> The page says you come from a Brahmin family that performs Vedic rituals and has studied the Vedas, the Upanishads and the Sanskrit texts on astrology and astronomy, that you learned jyotish there, and that you have read charts since 2024. Is all of that right, and are you happy for it to be public? If you would like to name who taught you, tell us.</li>
+    <li><strong>What you offer.</strong> Are the three things on the first screen right? Are you charging, and how much? The page also says you do every calculation yourself, suggest a gemstone only when the chart calls for one, tell people when a hard period starts and ends, say so when the chart has no answer, and check back later. Is all of that true for people you do not know?</li>
+    <li><strong>Your name and city.</strong> Full name or first name only, and whether the city appears. Is <span lang="hi">प्रज्ञान</span> how you write your name in Hindi?</li>
+    <li><strong>How people reach you.</strong> WhatsApp, email or both, whether your number can be public, and your hours. If someone gives only a phone number, will you answer by phone or WhatsApp? An automatic email can tell people their message arrived. It goes out in your name, so we will show you the wording first.</li>
+    <li><strong>Language.</strong> The page opens in Hindi, with English beside it. Does the Hindi sound like you? Tell us any word that feels wrong.</li>
+    <li><strong>The calculation.</strong> Open “Dasha” in the menu and enter a birth you have already worked out. Do the dates match yours? Do you use Lahiri?</li>
+    <li><strong>A photo.</strong> Only if you want one. A clear portrait in daylight is enough.</li>
+  </ol>
+</section>
+
+<section class="view" id="home">
+  <div class="words">
+    <h1><span>Vedic astrology,</span> <span>calculated properly</span></h1>
+    <p>Pragyan comes from a Brahmin family with a long Vedic tradition. He makes your kundli (birth chart) himself and explains it in plain words.</p>
+    <h2>What would you like to ask about?</h2>
+    <ul class="tiles">
+      <li><a href="#ask" data-topic="0"><svg id="icon1" viewBox="-6 -6 412 412" aria-hidden="true"></svg>Your chart and dasha</a></li>
+      <li><a href="#ask" data-topic="1"><svg id="icon2" viewBox="-80 -80 160 160" aria-hidden="true"></svg>Choosing a day</a></li>
+      <li><a href="#ask" data-topic="2"><svg id="icon3" viewBox="0 0 100 100" aria-hidden="true"></svg>Remedies and gemstones</a></li>
+    </ul>
+    <a class="or" href="#dasha">Or see your dasha yourself</a>
+  </div>
+  <div class="scene"></div>
+  <svg id="bank" viewBox="0 0 560 200" aria-hidden="true"></svg>
+</section>
+</main>
+<footer><p>Readings are offered as guidance. For health, legal or money decisions, go to a doctor, a lawyer or a qualified adviser.</p></footer>
+</div>
+<div class="roll last" aria-hidden="true"><svg class="knob" viewBox="0 0 46 70"></svg><svg class="knob" viewBox="0 0 46 70"></svg></div>
+</div>
+<script src="../astronomy.js"></script>
+<script src="../sky.js"></script>
+<script src="../page.js"></script>
+</body>
+</html>
