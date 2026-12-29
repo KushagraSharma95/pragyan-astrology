@@ -50,7 +50,7 @@ const T = HI ? {
 const all = q => document.querySelectorAll(q);
 all('.knob').forEach(e => e.innerHTML = PAINT.knob());
 all('.tassel').forEach(e => e.innerHTML = PAINT.tassel());
-$('defs').innerHTML = kids(Object.keys(A)); $('frame').innerHTML = PAINT.window();
+$('defs').innerHTML = kids(Object.keys(A));
 const ARCH = use('pad2', 18, 40, .7, -24) + use('pad', 24, 84, .5, 18) + use('lotus', 34, 40, .62, -24) + use('pad2', 312, 42, .7, 24) + use('pad', 306, 88, .5, -18) + use('white', 294, 40, .62, 24) + frameArch(arch(165, 104, 150, .56, 392)) +
   `<text class="title" x="165" y="${HI ? 66 : 68}" font-size="${HI ? 36 : 42}" font-weight="${HI ? 700 : 400}">${T.title}</text>` +
   stem('M44 480Q40 450 46 430M96 486Q100 460 92 446M140 486Q146 470 142 462') + use('pad2', 20, 452, .72, -6) + use('pad', 126, 474, .8, 5) + use('pad', 66, 470, .62, -8) + use('lotus', 48, 436, .95) + use('white', 98, 452, .7) + use('bud', 146, 462, .62, 8) +
