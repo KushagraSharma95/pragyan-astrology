@@ -30,7 +30,7 @@ const T = HI ? {
   period: (g, l, to) => `<b>${g} की ${l}</b> ${to} तक`, short: (g, l, to) => `${g} की ${l}, ${to} तक`,
   range: '1946 से आज तक की कोई तारीख भरें।', fill: 'कृपया इसे भरें।', mail: 'पूरा ईमेल पता लिखें, जैसे name@example.com', phone: 'पूरा फ़ोन नंबर लिखें।', either: 'फ़ोन नंबर या ईमेल, कोई एक भरें।', date: 'कृपया सही तारीख भरें।',
   send: 'प्रज्ञान को भेजें', privacy: 'यह जानकारी सिर्फ़ प्रज्ञान को जाएगी।',
-  ready: 'आपका संदेश तैयार है।', sending: 'भेजा जा रहा है…', sent: e => `आपका संदेश प्रज्ञान तक पहुँच गया। अब वे आपकी कुंडली बनाएँगे और ${e} पर जवाब देंगे।`,
+  ready: 'आपका संदेश तैयार है।', sending: 'भेजा जा रहा है…', sent: e => `आपका संदेश प्रज्ञान तक पहुँच गया। वे ${e} पर जवाब देंगे।`,
   failed: 'पक्का नहीं हो पाया कि संदेश पहुँचा या नहीं। वह नीचे सुरक्षित है। एक मिनट बाद “पीछे जाएँ” दबाकर फिर से भेजें।',
   copy: 'संदेश कॉपी करें', copied: 'कॉपी हो गया', picked: 'संदेश चुन लिया गया है, अब कॉपी करें',
   msg: v => ['नमस्ते प्रज्ञान जी, मुझे आपसे कुछ पूछना है।', '', `विषय: ${v.topic}`, `नाम: ${v.name}`, v.email ? `ईमेल: ${v.email}` : null, v.phone ? `फ़ोन: ${v.phone}` : null, `जन्म की तारीख: ${v.dob}`, `जन्म का समय: ${v.tob || 'पता नहीं'}`, `जन्म की जगह: ${v.place}`, v.question ? `सवाल: ${v.question}` : null],
@@ -40,7 +40,7 @@ const T = HI ? {
   period: (g, l, to, i) => `<b>${g} ${l}</b> ${['Main period', 'Within it', 'Within that'][i]}, until ${to}`, short: (g, l, to) => `${g} ${l}, until ${to}`,
   range: 'Enter a date between 1946 and today.', fill: 'Please fill this in.', mail: 'Enter a full email address, like name@example.com', phone: 'Enter a full phone number.', either: 'Give a phone number or an email.', date: 'Please enter a correct date.',
   send: 'Send to Pragyan', privacy: 'Your details go only to Pragyan.',
-  ready: 'Your message is ready.', sending: 'Sending…', sent: e => `Pragyan has your message. He will make your kundli and reply to ${e}.`,
+  ready: 'Your message is ready.', sending: 'Sending…', sent: e => `Pragyan has your message. He will reply to ${e}.`,
   failed: 'We could not confirm that this was sent. Your message is safe below. In a minute, press “Back” below and send it again.',
   copy: 'Copy message', copied: 'Copied', picked: 'Selected, now copy it',
   msg: v => ['Namaste Pragyan, I have something to ask you.', '', `About: ${v.topic}`, `Name: ${v.name}`, v.email ? `Email: ${v.email}` : null, v.phone ? `Phone: ${v.phone}` : null, `Date of birth: ${v.dob}`, `Time of birth: ${v.tob || 'not known'}`, `Place of birth: ${v.place}`, v.question ? `Question: ${v.question}` : null],
@@ -59,7 +59,8 @@ all('.scene').forEach(e => e.innerHTML = `<div><svg viewBox="0 0 330 486" aria-h
 $('bank').innerHTML = use('pad2', 40, 120, 1.4, -8) + use('pad', 150, 172, 1.35, 5) + use('pad2', 262, 178, 1.05) + use('lotus', 78, 150, 1.6, -5) + use('white', 186, 166, 1.1, 6) + use('pad', 14, 188, 1.1) + use('bud', 132, 128, 1, -8) + use('fish', 372, 150, .95, -5) + use('fish', 474, 178, [-.7, .7], 4);
 $('icon2').innerHTML = use('sun', 0, 0, .9);
 $('icon3').innerHTML = P('M50 8Q30 34 41 52Q50 60 59 52Q70 34 50 8Z', C.orange, 2) + P('M50 26Q42 40 46 49Q50 53 54 49Q58 40 50 26Z', C.haldi, 0) + P('M8 56Q50 70 92 56Q86 90 50 90T8 56Z', C.cloth, 2) + P('M8 56Q50 42 92 56Q50 70 8 56Z', C.haldi, 2) + P('M50 50V60', 'none', 3) + P('M22 72Q50 84 78 72', 'none', 2, C.haldi);
-[P('M4 23L24 6L44 23V43H4Z', C.haldi, 2) + P('M17 43V31Q24 21 31 31V43Z', C.cloth, 2), // house, chart, moon, person, message
+[P('M4 23L24 6L44 23V43H4Z', C.haldi, 2) + P('M17 43V31Q24 21 31 31V43Z', C.cloth, 2), // house, list, chart, moon, person, message
+  P('M7 4H41V44H7Z', C.white, 2) + P('M20 14H35M20 24H35M20 34H35', 'none', 2.5) + [C.red, C.haldi, C.leaf].map((c, i) => P(`M10.5 ${11 + 10 * i}H15.5V${16 + 10 * i}H10.5Z`, c, 1.5)).join(''),
   P('M5 5H43V43H5Z', C.white, 2) + P('M5 5L43 43M43 5L5 43M24 5L43 24L24 43L5 24Z', 'none', 2, C.red),
   P('M24 5a19 19 0 1 1 0 38a19 19 0 1 1 0-38Z', '#24506b', 2) + P('M24 5A19 19 0 0 1 24 43A11 19 0 0 0 24 5Z', C.white, 1.5),
   P('M7 44Q7 27 24 27T41 44Z', C.pink, 2) + P('M24 5a10 10 0 1 1 0 20a10 10 0 1 1 0-20Z', C.white, 2),
@@ -125,9 +126,13 @@ $('try').onsubmit = e => {
 
 // ---- the form: birth details, then the question, then what happens next ----
 const today = new Date(); $('bd').max = $('dob').max = new Date(today - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const pick = i => { if (i !== undefined) $('topic').selectedIndex = i; const t = $('topic').selectedOptions[0].dataset.about; $('about-topic').textContent = t || ''; $('about-topic').hidden = !t; };
+// the services screen is the one list: each service there is also a choice in the form, and opens the form with itself chosen
+$('topic').insertAdjacentHTML('afterbegin', [...all('#services ul')].map(g => `<optgroup label="${g.previousElementSibling.textContent}">${[...g.querySelectorAll('a')].map(a => `<option data-about="${a.querySelector('span').textContent} ${a.dataset.need || ''}" data-ask="${a.dataset.ask || ''}">${a.querySelector('b').textContent}</option>`).join('')}</optgroup>`).join(''));
+$('topic').selectedIndex = 0;
+all('#services li a').forEach((a, i) => { a.dataset.topic = i; all(`[data-topic="${a.dataset.key}"]`).forEach(b => b.dataset.topic = i); }); // data-key: a service that a button elsewhere also opens
+const pick = i => { if (i !== undefined) $('topic').selectedIndex = i; const { about = '', ask = '' } = $('topic').selectedOptions[0].dataset; $('about-topic').textContent = about; $('about-topic').hidden = !about; const q = $('question'); q.placeholder = ask; q.required = !!ask; q.setCustomValidity(''); $('optional').hidden = !!ask; };
 $('topic').onchange = () => pick(); pick();
-all('[data-topic]').forEach(a => a.onclick = () => { pick(+a.dataset.topic); if (!done) show(1); });
+all('[data-topic]').forEach(a => a.onclick = () => { history.replaceState(scrollY, ''); pick(+a.dataset.topic); if (!done) show(1); });
 $('notime').onchange = e => { $('tob').disabled = e.target.checked; if (e.target.checked) $('tob').value = ''; };
 // changing language, reloading, or the phone dropping the page while another app is open: what was typed comes back, in this tab only
 const BOXES = ['dob', 'tob', 'place', 'name', 'question', 'phone', 'email', 'bd', 'bt'];
@@ -138,7 +143,7 @@ const keep = () => { try { sessionStorage.typed = JSON.stringify(save()); } catc
 addEventListener('pagehide', keep); document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
 addEventListener('pageshow', () => { $('notime').onchange({ target: $('notime') }); pick(); either(); }); // the browser may bring back a half-filled form
 // the browser's own warnings come in the phone's language, so say them in the page's
-all('input').forEach(f => {
+all('input, textarea').forEach(f => {
   f.oninvalid = () => { if (!f.validity.customError) f.setCustomValidity(f.id === 'phone' ? (f.validity.valueMissing ? T.either : T.phone) : f.id === 'email' && f.validity.valueMissing ? T.either : f.validity.valueMissing || f.id === 'name' || f.id === 'place' ? T.fill : f.type === 'email' ? T.mail : f.id === 'bd' ? T.range : T.date); };
   f.oninput = () => f.setCustomValidity('');
 });
@@ -196,7 +201,7 @@ const screen = e => {
   all('.lang a').forEach(a => a.hash = v.id === 'home' ? '' : v.id);
   document.title = v.id === 'home' ? title : `${v.querySelector('h1').textContent.trim()} | ${T.title}`;
   if (done && e.oldURL.endsWith('#ask')) { done = false; say(''); step(1); }
-  if (e) { scrollTo(0, 0); const h = v.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (e) { scrollTo(0, v.id === 'ask' ? 0 : history.state || 0); const h = v.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
 };
 screen(); addEventListener('hashchange', screen);
 document.querySelector('.tabs [href="#ask"]').onclick = () => { if (done && view().id === 'ask') show(1); }; // ask about someone else

@@ -26,7 +26,7 @@
 <a class="skip" href="#main">Skip to the page</a>
 <div class="draft">First draft for Pragyan to review. <a href="#review">What to check</a></div>
 <header><a class="name" href="#home">Pragyan</a>
-<nav class="tabs" aria-label="Main menu"><a href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Home</a><a href="#dasha"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Dasha</a><a href="#today"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Today</a><a href="#about"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>About</a><a href="#ask"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Ask</a></nav>
+<nav class="tabs" aria-label="Main menu"><a href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Home</a><a href="#services"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Services</a><a href="#dasha"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Dasha</a><a href="#today"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Today</a><a href="#about"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>About</a><a href="#ask"><svg viewBox="0 0 48 48" aria-hidden="true"></svg>Ask</a></nav>
 <nav class="lang" aria-label="Choose a language"><a href="../" lang="hi" hreflang="hi">हिंदी</a><a href="./" lang="en" hreflang="en" aria-current="page">English</a></nav></header>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 
@@ -35,6 +35,35 @@
 <div class="sheet">
 <!-- One screen at a time: the address after # picks it, and #home shows when nothing else is picked, so it comes last. -->
 <main id="main">
+<section class="view" id="services">
+  <h1>Services</h1>
+  <p>Choose what you want to ask about.</p>
+  <div class="groups">
+  <div><h2>Your chart</h2><ul>
+    <li><a href="#ask"><b>Your chart and dasha</b> <span>What it says, and when your dasha ends.</span></a></li>
+    <li><a href="#ask"><b>Sade Sati and transits</b> <span>Where Saturn and the others are now in your chart.</span></a></li>
+    <li><a href="#ask"><b>The year ahead (Varshphal)</b> <span>From one birthday to the next.</span></a></li>
+    <li><a href="#ask" data-need="If you don’t know the time, tick the box below." data-ask="Write your one question here"><b>One question (Prashna)</b> <span>For one question. No birth time needed.</span></a></li>
+    <li><a href="#ask"><b>Palm reading</b> <span>The lines of your hand, read along with your chart.</span></a></li>
+  </ul></div>
+  <div><h2>Marriage and work</h2><ul>
+    <li><a href="#ask" data-need="Fill in the bride’s details here, the groom’s in the next step." data-ask="The groom’s name, date, time and place of birth"><b>Kundli matching</b> <span>The 36 gunas and Mangal dosha.</span></a></li>
+    <li><a href="#ask"><b>Marriage and relationships</b> <span>When to marry, or a strained relationship.</span></a></li>
+    <li><a href="#ask"><b>Study, job and business</b> <span>Which field suits you, and when to change.</span></a></li>
+  </ul></div>
+  <div><h2>Home and occasions</h2><ul>
+    <li><a href="#ask" data-need="Fill in the birth details of the person it is for." data-ask="What for, in which city, by when? For a wedding, the other birth too." data-key="day"><b>Choosing a day (muhurta)</b> <span>Wedding, mundan, new home, car or work.</span></a></li>
+    <li><a href="#ask" data-need="Fill in the baby’s birth details here."><b>Naming a baby</b> <span>The first letter, from the baby’s birth nakshatra.</span></a></li>
+    <li><a href="#ask" data-need="Fill in your own birth details here." data-ask="Tell him about the home or shop"><b>Vastu</b> <span>Directions and rooms in your home or shop.</span></a></li>
+  </ul></div>
+  <div><h2>Remedies and puja</h2><ul>
+    <li><a href="#ask" data-key="remedy"><b>Remedies and gemstones</b> <span>Paath or mantra. Gems only if needed.</span></a></li>
+    <li><a href="#ask"><b>Dosha check</b> <span>Whether Mangal, Kaal Sarp or Pitra dosha is really there.</span></a></li>
+    <li><a href="#ask"><b>Puja and graha shanti</b> <span>Which puja to have done, and on which day.</span></a></li>
+  </ul></div>
+  </div>
+</section>
+
 <section class="view" id="dasha">
   <div class="tool">
   <h1>Which dasha are you in now?</h1>
@@ -55,7 +84,7 @@
     <h1>The sky right now</h1>
     <p id="when"></p>
     <dl class="facts"><div><dt>Tithi (lunar day)</dt><dd id="tithi"></dd></div><div><dt>Moon’s sign</dt><dd id="rashi"></dd></div><div><dt>Moon’s nakshatra (star)</dt><dd id="nak"></dd></div></dl>
-    <a class="btn" href="#ask" data-topic="1">Ask about choosing a day</a>
+    <a class="btn" href="#ask" data-topic="day">Ask about choosing a day</a>
   </div>
   <div class="scene"></div>
   <div class="end"><details class="more"><summary>Where each planet is now</summary>
@@ -84,7 +113,7 @@
     <div><dt>Paath and stotra (recitation)</dt><dd>Such as Devi Kavach, Hanuman Chalisa, Vishnu Sahasranama, Shivashtakam or Ardhanarishwar Stotra.</dd></div>
     <div><dt>Ratna (gemstones)</dt><dd>Yellow sapphire (pukhraj), ruby (manik) or red coral (moonga), and which day to start wearing it.</dd></div>
   </dl></details>
-    <details><summary>What can jyotish not tell you?</summary><ul class="limits"><li>If the chart does not answer your question, he says so.</li><li>A hard period has a start and an end. He tells you both, and does not frighten you with it.</li><li>Sometimes the whole advice is to wait a few days.</li><li>A gemstone or a recitation does not replace treatment.</li></ul></details>
+    <details><summary>What can jyotish not tell you?</summary><ul class="limits"><li>If the chart does not answer your question, he says so.</li><li>A hard period has a start and an end. He tells you both, and does not frighten you with it.</li><li>Sometimes the whole advice is to wait a few days.</li><li>A puja, recitation or gemstone does not replace treatment.</li></ul></details>
     <details><summary>What if I don’t know my exact birth time?</summary><p>Check hospital papers or an old kundli first, since a few minutes can matter. If you know it roughly, enter that time and say so in your question. If you do not know it at all, tick the box on the form. Without a time he cannot work out your lagna (the sign rising when you were born), and the dasha dates can be out by years, so the reading will be more general.</p></details>
     <details><summary>Why is my sign in jyotish different from my Western sign?</summary><p>Western astrology fixes the signs by the seasons. Jyotish fixes them by the stars. Today the two are about 24 degrees apart, so your Sun sign often moves back by one. Jyotish also looks first at your lagna and your Moon sign.</p></details>
   </div>
@@ -96,16 +125,16 @@
   <ol class="path"><li>Birth details</li><li>Your question</li><li>His reply</li></ol>
   <form id="form">
     <fieldset id="s1" tabindex="-1"><legend>Birth details</legend>
-      <label>What is it about?<select id="topic"><option data-about="Your birth chart, and when your dasha changes.">Your chart and dasha</option><option data-about="Which day to begin something, and when to wait.">Choosing a day</option><option data-about="A recitation. A gemstone only if the chart needs it.">Remedies and gemstones</option><option>Something else</option></select></label>
+      <label>What is it about?<select id="topic"><option>Something else</option></select></label>
       <p id="about-topic"></p>
       <div class="pair near"><label>Date of birth<input id="dob" type="date" min="1900-01-01" autocomplete="bday" required></label><label>Time of birth<input id="tob" type="time" required></label></div>
-      <label class="tick"><input id="notime" type="checkbox"><span>I don’t know my birth time</span></label>
+      <label class="tick"><input id="notime" type="checkbox"><span>I don’t know the birth time</span></label>
       <label>Place of birth<input id="place" placeholder="Town or village, district, state" maxlength="120" pattern=".*\S.*" required></label>
       <button class="btn">Next</button>
     </fieldset>
     <fieldset id="s2" tabindex="-1" hidden disabled><legend>Your question</legend>
       <label>Your name<input id="name" autocomplete="name" maxlength="120" pattern=".*\S.*" required></label>
-      <label><span>What would you like to ask? <small>(optional)</small></span><textarea id="question" rows="2" maxlength="3000"></textarea></label>
+      <label><span>What would you like to ask? <small id="optional">(optional)</small></span><textarea id="question" rows="2" maxlength="3000"></textarea></label>
       <div class="pair"><label><span>Phone or WhatsApp <small>(or give an email)</small></span><input id="phone" type="tel" autocomplete="tel" maxlength="40" pattern="(?:\D*\d){8,}\D*" required></label><label><span>Email <small>(or give a phone number)</small></span><input id="email" type="email" autocomplete="email" maxlength="200" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required></label></div>
       <label class="trap" aria-hidden="true">Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label>
       <p class="note" id="privacy">Your details stay on this page until you send the message yourself.</p>
@@ -126,7 +155,7 @@
   <ol>
     <li><strong>Do you want this?</strong> A public page is different from reading for people you know. If you would rather not, say so and it comes down.</li>
     <li><strong>Your background.</strong> The page says you come from a Brahmin family that performs Vedic rituals and has studied the Vedas, the Upanishads and the Sanskrit texts on astrology and astronomy, that you learned jyotish there, and that you have read charts since 2024. Is all of that right, and are you happy for it to be public? If you would like to name who taught you, tell us.</li>
-    <li><strong>What you offer.</strong> Are the three things on the first screen right? Are you charging, and how much? The page also says you do every calculation yourself, suggest a gemstone only when the chart calls for one, tell people when a hard period starts and ends, say so when the chart has no answer, and check back later. Is all of that true for people you do not know?</li>
+    <li><strong>What you offer.</strong> “Services” lists the 14 things Vedic astrologers usually do. Tell us which ones you do not do and we will take them off. Please look closely at Vastu, Varshphal, Prashna and naming. Do you perform pujas yourself, or only advise on them? Are you charging, and how much? The page also says you do every calculation yourself, suggest a gemstone only when the chart calls for one, tell people when a hard period starts and ends, say so when the chart has no answer, and check back later. Is all of that true for people you do not know?</li>
     <li><strong>Your name and city.</strong> Full name or first name only, and whether the city appears. Is <span lang="hi">प्रज्ञान</span> how you write your name in Hindi?</li>
     <li><strong>How people reach you.</strong> WhatsApp, email or both, whether your number can be public, and your hours. If someone gives only a phone number, will you answer by phone or WhatsApp? An automatic email can tell people their message arrived. It goes out in your name, so we will show you the wording first.</li>
     <li><strong>Language.</strong> The page opens in Hindi, with English beside it. Does the Hindi sound like you? Tell us any word that feels wrong.</li>
@@ -142,10 +171,10 @@
     <h2>What would you like to ask about?</h2>
     <ul class="tiles">
       <li><a href="#ask" data-topic="0"><svg id="icon1" viewBox="-6 -6 412 412" aria-hidden="true"></svg>Your chart and dasha</a></li>
-      <li><a href="#ask" data-topic="1"><svg id="icon2" viewBox="-80 -80 160 160" aria-hidden="true"></svg>Choosing a day</a></li>
-      <li><a href="#ask" data-topic="2"><svg id="icon3" viewBox="0 0 100 100" aria-hidden="true"></svg>Remedies and gemstones</a></li>
+      <li><a href="#ask" data-topic="day"><svg id="icon2" viewBox="-80 -80 160 160" aria-hidden="true"></svg>Choosing a day</a></li>
+      <li><a href="#ask" data-topic="remedy"><svg id="icon3" viewBox="0 0 100 100" aria-hidden="true"></svg>Remedies and gemstones</a></li>
     </ul>
-    <a class="or" href="#dasha">Or see your dasha yourself</a>
+    <div class="more-ways"><a class="or" href="#services">See all services</a><a class="or" href="#dasha">See your dasha yourself</a></div>
   </div>
   <div class="scene"></div>
   <svg id="bank" viewBox="0 0 560 200" aria-hidden="true"></svg>
